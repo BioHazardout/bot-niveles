@@ -15,19 +15,20 @@ const client = new Client({
 // 1. CONEXIÓN MAESTRA (Sin protocolos SRV)
 async function iniciarBot() {
     try {
-        console.log('⏳ Forzando conexión total a través del túnel...');
+        console.log('🚀 Iniciando conexión de emergencia...');
         
-        // Esta configuración es la más compatible con redes bloqueadas y VPNs
+        // Forzamos opciones que obligan a Atlas a aceptar la conexión de Railway
         await mongoose.connect(process.env.MONGO_URI, {
-            family: 4, 
-            serverSelectionTimeoutMS: 30000, // Damos 30 segundos de espera
-            heartbeatFrequencyMS: 1000,     // Verifica la conexión cada segundo
+            connectTimeoutMS: 30000,
+            socketTimeoutMS: 45000,
+            family: 4,
+            dbName: 'discord-levels' // Forzamos el nombre de la base de datos aquí
         });
 
         console.log('🍃 ¡CONECTADO A MONGODB CON ÉXITO!');
         client.login(process.env.TOKEN);
     } catch (err) {
-        console.error('❌ Error persistente de red:');
+        console.error('❌ Error de conexión final:');
         console.error(err.message);
     }
 }
